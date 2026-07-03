@@ -10,3 +10,7 @@
 ## 2026-06-30 - Enforcing Structural Accessibility in Prompt Generated UI
 **Learning:** When instructing LLMs to generate UI components (like HTML cards), semantic meaning and structural accessibility elements (like `<dl>`, `<dt>`, `<dd>` for data rows) along with context-dependent ARIA roles (e.g., `role="status"`, `role="alert"`) must be explicitly mandated in the prompt. LLMs often default to generic wrappers (like `div` or markdown tables) if semantic tags aren't required, which harms screen reader experiences.
 **Action:** Always include explicit, mandatory instructions for semantic tags and context-dependent ARIA roles (along with the states that trigger them) in the system prompts/skills definitions that generate UI artifacts.
+
+## 2024-05-24 - Improve Header and Badge Accessibility in LLM Prompts
+**Learning:** When instructing LLMs to generate HTML cards with visual indicators like badges or pills, screen readers may announce them out of context if not properly structured. Adding semantic tags like `<header>` and `<h2>` alongside explicit `aria-label` attributes on badges ensures screen readers provide clear context for these visual elements.
+**Action:** Always explicitly mandate the use of semantic HTML structure and `aria-label` attributes for badges/pills when prompting LLMs to generate UI components, even for simple indicators.

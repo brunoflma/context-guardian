@@ -98,11 +98,11 @@ Emitir como **card HTML via ferramenta de visualização**, no mesmo estilo da s
 
 O card tem quatro zonas (lembre-se de aplicar as regras acima):
 
-**Zona 1 — Header:** label "Context Guardian" à esquerda + pills à direita:
+**Zona 1 — Header:** estruturar com `<header>` e usar `<h2>` para o título "Context Guardian" à esquerda + pills à direita (OBRIGATÓRIO incluir `aria-label` descritivo em cada pill, ex: `aria-label="Turno atual: N"`):
 
-- `Turno N` — pill neutra com borda
-- badge de modo — verde (Sentinela) / cinza (Silencioso)
-- badge de perfil — neutro (Técnico / Estratégico / Criativo / Geral)
+- `Turno N` — pill neutra com borda (`aria-label="Turno N"`)
+- badge de modo — verde (Sentinela) / cinza (Silencioso) (`aria-label="Modo: Sentinela"`)
+- badge de perfil — neutro (Técnico / Estratégico / Criativo / Geral) (`aria-label="Perfil: Técnico"`)
 
 **Zona 2 — Barra de checkpoint:** label "Checkpoint" + barra de progresso (height 6px,
 border-radius 3px, cor `#639922`, role="progressbar", aria-valuenow="[turno atual]", aria-valuemin="0", aria-valuemax="[intervalo]", aria-valuetext="[texto do progresso]", aria-label="Progresso para o próximo checkpoint") mostrando progresso do turno atual até o próximo checkpoint.
