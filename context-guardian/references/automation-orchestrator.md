@@ -229,7 +229,7 @@ def transfer_session(state: ConversationState) -> ConversationState:
 
     print(f"\n🔄  Nova sessão iniciada (transferência #{state.transfer_count})")
     print(f"    Arquivo de referência: {filename}")
-    print(f"    Confirmação do novo agente:\n    {confirmation.content[0].text[:200]}...\n")
+    print(f"    Confirmação do novo agente:\n    {confirm_text[:200]}...\n")
 
     return new_state
 
@@ -239,7 +239,10 @@ def chat(state: ConversationState, user_message: str) -> tuple[str, Conversation
 
     # Verificar necessidade de evacuação ANTES de enviar
     if needs_evacuation(state):
-        state = transfer_session(state)
+        try:
+            state = transfer_session(state)
+        except Exception:
+            print("Erro de API durante evacuação. Mantendo sessão atual.")
 
     # Adicionar mensagem do usuário
     state.messages.append({"role": "user", "content": user_message})
@@ -470,7 +473,11 @@ async function chat(
 
   // Verificar evacuação antes de enviar
   if (needsEvacuation(currentState)) {
-    currentState = await transferSession(currentState);
+    try {
+      currentState = await transferSession(currentState);
+    } catch (error) {
+      console.error("Erro de API durante evacuação. Mantendo sessão atual.");
+    }
   }
 
   currentState.messages.push({ role: "user", content: userMessage });
