@@ -229,7 +229,7 @@ def transfer_session(state: ConversationState) -> ConversationState:
 
     print(f"\n🔄  Nova sessão iniciada (transferência #{state.transfer_count})")
     print(f"    Arquivo de referência: {filename}")
-    print(f"    Confirmação do novo agente:\n    {confirmation.content[0].text[:200]}...\n")
+    print(f"    Confirmação do novo agente:\n    {confirm_text[:200]}...\n")
 
     return new_state
 
