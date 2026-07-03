@@ -12,3 +12,7 @@
 **Vulnerability:** Command injection risk via prompt injection when using permission-bypassing flags (`--dangerously-skip-permissions`) in automated scripts utilizing LLM CLIs (like Claude Code).
 **Learning:** Embedded automation orchestrators might execute arbitrary system commands if the LLM output (which could be influenced by a malicious prompt) is directly passed to a CLI running with skipped permissions. This allows prompt injection to escalate into arbitrary remote code execution on the host system.
 **Prevention:** Never use flags that bypass permission prompts (e.g., `--dangerously-skip-permissions`) in automated scripts utilizing LLM CLIs. Always require user confirmation for potentially dangerous actions, especially when the LLM's input or execution flow can be manipulated.
+## 2026-07-03 - Unhandled Exceptions Exposing Stack Traces in Orchestrators
+**Vulnerability:** External API calls in orchestrator scripts were not wrapped in try/catch blocks, potentially leaking internal execution paths and stack traces if an API failure occurred.
+**Learning:** Security mitigations for this prompt-based application rely heavily on secure wrapper logic. Failing securely is crucial even in helper scripts.
+**Prevention:** Wrap all external API calls in orchestrators (like Claude API invocations) in try/except blocks with generic error logging.
