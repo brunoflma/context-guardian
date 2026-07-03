@@ -12,3 +12,9 @@ Thumbs.db
 release.py
 release-gui.vbs
 release-last.log
+
+# Local agent/development state
+.claude/
+.conversation-esaa/
+.grok/
+.worktrees/
