@@ -492,7 +492,10 @@ async function chat(
 
     assistantMessage = (response.content[0] as { text: string }).text;
 
-    currentState.messages.push({ role: "assistant", content: assistantMessage });
+    currentState.messages.push({
+      role: "assistant",
+      content: assistantMessage,
+    });
     currentState.totalInputTokens += response.usage.input_tokens;
     currentState.totalOutputTokens += response.usage.output_tokens;
     currentState.currentContextTokens =
@@ -574,7 +577,7 @@ Você tem acesso ao Context Guardian. Monitore seu uso de contexto continuamente
 Quando atingir 85% da janela de contexto OU detectar qualquer sinal de degradação:
 1. Gere o Relatório de Transferência completo (conforme skill context-guardian)
 2. Salve em arquivo .md com timestamp
-3. Spawne novo subagente com: claude -p "[conteúdo do Prompt de Retomada]"
+3. Spawne novo subagente usando o arquivo gerado: claude -p "$(cat [nome-do-arquivo.md])"
 4. Encaminhe a resposta do subagente de volta ao usuário
 5. Continue a conversa através do subagente sem interromper o fluxo
 
