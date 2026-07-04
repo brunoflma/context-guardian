@@ -107,7 +107,7 @@ O card tem quatro zonas (lembre-se de aplicar as regras acima):
 **Zona 2 — Barra de checkpoint:** label "Checkpoint" + barra de progresso (height 6px,
 border-radius 3px, cor `#639922`, role="progressbar", aria-valuenow="[turno atual]", aria-valuemin="0", aria-valuemax="[intervalo]", aria-valuetext="[texto do progresso]", aria-label="Progresso para o próximo checkpoint") mostrando progresso do turno atual até o próximo checkpoint.
 Exemplo: turno 3, intervalo 10 → próximo em 13 → barra vazia no início, vai preenchendo
-conforme os turnos avançam. Exibir texto `Turno [atual] → [próximo]` à direita.
+conforme os turnos avançam. Exibir texto `<span aria-hidden="true">Turno [atual] → [próximo]</span>` à direita.
 
 **Zona 3 — Rows de dados** formatadas OBRIGATORIAMENTE como uma Definition List HTML (`<dl>`, `<dt>` para rótulo, `<dd>` para valor) para garantir acessibilidade semântica.
 Incluir ícone SVG (16×16, stroke-only, `aria-hidden="true"`) + rótulo (cor terciária, min-width 72px) + valor (cor primária):
@@ -122,17 +122,17 @@ Incluir ícone SVG (16×16, stroke-only, `aria-hidden="true"`) + rótulo (cor te
 
 **Zona 4 — Barra de recomendação** (cor semântica, deve incluir `role="status" aria-live="polite"` para os estados Normal e Atenção, e `role="alert" aria-live="assertive"` para Crítico):
 
-| Estado  | Cor                                    | Label               | Hint                                           |
-| ------- | -------------------------------------- | ------------------- | ---------------------------------------------- |
-| Normal  | Verde (`--color-background-success`)   | Sentinela ativo     | `Digite "checkpoint agora" a qualquer momento` |
-| Atenção | Âmbar (`--color-background-warning`)   | Checkpoint pendente | `Digite "ok" para confirmar ou "evacuar"`      |
-| Crítico | Vermelho (`--color-background-danger`) | Evacuação imediata  | `Contexto comprometido`                        |
+| Estado  | Cor                                    | Label               | Hint                                                            |
+| ------- | -------------------------------------- | ------------------- | --------------------------------------------------------------- |
+| Normal  | Verde (`--color-background-success`)   | Sentinela ativo     | `Digite <kbd>"checkpoint agora"</kbd> a qualquer momento`       |
+| Atenção | Âmbar (`--color-background-warning`)   | Checkpoint pendente | `Digite <kbd>"ok"</kbd> para confirmar ou <kbd>"evacuar"</kbd>` |
+| Crítico | Vermelho (`--color-background-danger`) | Evacuação imediata  | `Contexto comprometido`                                         |
 
 ### Lembrete de Checkpoint (emitir a cada N turnos respondidos)
 
 Emitir o mesmo card HTML com a barra de checkpoint na zona 2 mostrando que o intervalo
 foi atingido — barra completamente preenchida, recomendação no estado Atenção (âmbar):
-label **Checkpoint pendente** · hint `Digite "ok" para confirmar ou "evacuar"`.
+label **Checkpoint pendente** · hint `Digite <kbd>"ok"</kbd> para confirmar ou <kbd>"evacuar"</kbd>`.
 
 **Nota:** quando a skill context-status está ativa, o card do context-status no mesmo turno substitui
 este lembrete — não emitir os dois.
