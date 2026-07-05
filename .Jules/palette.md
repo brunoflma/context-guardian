@@ -14,3 +14,7 @@
 ## 2024-05-24 - Improve Header and Badge Accessibility in LLM Prompts
 **Learning:** When instructing LLMs to generate HTML cards with visual indicators like badges or pills, screen readers may announce them out of context if not properly structured. Adding semantic tags like `<header>` and `<h2>` alongside explicit `aria-label` attributes on badges ensures screen readers provide clear context for these visual elements.
 **Action:** Always explicitly mandate the use of semantic HTML structure and `aria-label` attributes for badges/pills when prompting LLMs to generate UI components, even for simple indicators.
+
+## 2026-07-04 - Semantic Keyboard Inputs and Redundant Aria Text
+**Learning:** When instructing LLMs to generate UI cards with progress bars and visual text, if the visual text duplicates the `aria-valuetext`, it will cause redundant screen reader announcements. Additionally, when instructing LLMs to display user commands in UI hints, failing to mandate the `<kbd>` tag results in plain text that lacks semantic meaning for keyboard inputs.
+**Action:** Always instruct the LLM to apply `<span aria-hidden="true">` to visual text that duplicates `aria-valuetext`, and mandate the use of the `<kbd>` semantic tag for any user commands or keyboard inputs displayed in UI hints.
