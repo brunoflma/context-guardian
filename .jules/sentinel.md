@@ -16,3 +16,8 @@
 **Vulnerability:** External API calls in orchestrator scripts were not wrapped in try/catch blocks, potentially leaking internal execution paths and stack traces if an API failure occurred.
 **Learning:** Security mitigations for this prompt-based application rely heavily on secure wrapper logic. Failing securely is crucial even in helper scripts.
 **Prevention:** Wrap all external API calls in orchestrators (like Claude API invocations) in try/except blocks with generic error logging.
+
+## 2026-07-04 - Prevent Command Injection via Subagent Spawning in LLM Instructions
+**Vulnerability:** Command injection risk when instructing an LLM to spawn a subagent by interpolating generated content directly into a shell command string (e.g., `claude -p "[conteúdo]"`). An attacker can supply unescaped double quotes in the conversation history, breaking out of the bash string and executing arbitrary commands.
+**Learning:** In purely prompt-based applications, even instructions describing how the LLM should use its own bash tool must be secured against prompt injection. Direct string interpolation in bash instructions is a severe vulnerability.
+**Prevention:** Instruct the LLM to use file-based parameter passing (e.g., `claude -p "$(cat arquivo.md)"`) so that bash reads the raw bytes without evaluating the embedded text.
