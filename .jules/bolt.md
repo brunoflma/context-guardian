@@ -17,3 +17,7 @@
 
 **Learning:** In Python, when extracting a suffix after a marker from a very large string, prefer using str.find() with string slicing instead of str.partition() to avoid the overhead of allocating memory for an unused, massive prefix string.
 **Action:** Always use str.find() with string slicing instead of str.partition() to perform a single pass and extract only the needed part without unnecessary allocations.
+
+## 2024-06-19 - [Reverse String Search Optimization]
+**Learning:** When searching for a marker known to be at the end of a very large string (like a 200k+ token transfer report), scanning from the beginning (`.find()` / `.indexOf()`) forces the engine to traverse the entire massive string before finding the match.
+**Action:** Always use reverse string search methods (`.rfind()` in Python, `.lastIndexOf()` in JS/TS) when the target substring is structurally located near the end of the text. While still worst-case O(N), this is a best practice for structurally right-aligned markers as it typically avoids traversing the massive unused prefix string.

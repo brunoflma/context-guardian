@@ -169,9 +169,9 @@ def extract_handoff_prompt(report: str) -> str:
     """Extrai o bloco 'PROMPT DE RETOMADA' do relatório para usar como
     primeira mensagem da nova sessão."""
     marker = "## PROMPT DE RETOMADA PARA NOVO AGENTE"
-    # Otimização de performance: usa find + slicing em vez de partition para evitar
+    # Otimização de performance: usa rfind + slicing em vez de partition para evitar
     # alocação desnecessária de memória para o prefixo não utilizado em relatórios grandes
-    idx = report.find(marker)
+    idx = report.rfind(marker)
     if idx != -1:
         prompt = report[idx + len(marker):]
         return prompt.strip()
@@ -377,9 +377,9 @@ function needsEvacuation(state: SessionState): boolean {
 
 function extractHandoffPrompt(report: string): string {
   const marker = "## PROMPT DE RETOMADA PARA NOVO AGENTE";
-  // Otimização de performance: usa indexOf + substring em vez de includes + split
+  // Otimização de performance: usa lastIndexOf + substring em vez de includes + split
   // para evitar O(2N) e alocação de array em relatórios grandes (200k+ tokens)
-  const index = report.indexOf(marker);
+  const index = report.lastIndexOf(marker);
   if (index !== -1) {
     return report.substring(index + marker.length).trim();
   }
