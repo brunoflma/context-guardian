@@ -21,3 +21,8 @@
 **Vulnerability:** Command injection risk when instructing an LLM to spawn a subagent by interpolating generated content directly into a shell command string (e.g., `claude -p "[conteúdo]"`). An attacker can supply unescaped double quotes in the conversation history, breaking out of the bash string and executing arbitrary commands.
 **Learning:** In purely prompt-based applications, even instructions describing how the LLM should use its own bash tool must be secured against prompt injection. Direct string interpolation in bash instructions is a severe vulnerability.
 **Prevention:** Instruct the LLM to use file-based parameter passing (e.g., `claude -p "$(cat arquivo.md)"`) so that bash reads the raw bytes without evaluating the embedded text.
+
+## 2026-07-15 - Prevent Denial of Service (DoS) via Input Length Limits in Orchestrators
+**Vulnerability:** Missing input length limits on user prompts.
+**Learning:** Terminal-based orchestration scripts that directly pass user input to LLM APIs can be exploited to cause DoS or excessive billing (Denial of Wallet) if a user pastes a massive string (e.g., a huge log file). The orchestrator's token accounting only tracks *past* usage and cannot preemptively block a single massive payload before sending it to the API.
+**Prevention:** Always enforce strict input length limits (e.g., character count checks) at the input ingestion layer before sending data to the LLM API.
