@@ -286,6 +286,9 @@ def main():
 
         if not user_input:
             continue
+        if len(user_input) > 100000:
+            print("Erro: A mensagem excede o limite máximo de 100.000 caracteres.")
+            continue
         if user_input.lower() == "sair":
             break
         if user_input.lower() == "status":
@@ -537,6 +540,10 @@ async function main() {
     const input = (await ask("Você: ")).trim();
 
     if (!input) continue;
+    if (input.length > 100000) {
+      console.log("Erro: A mensagem excede o limite máximo de 100.000 caracteres.");
+      continue;
+    }
     if (input.toLowerCase() === "sair") break;
     if (input.toLowerCase() === "status") {
       const current = state.currentContextTokens;
@@ -609,11 +616,15 @@ while true; do
   else
     # Sessões subsequentes — injetar relatório anterior
     HANDOFF=$(cat "$REPORT_DIR/transfer-$SESSION_ID-$((TRANSFER-1)).md")
-    claude -p "[CONTEXT GUARDIAN — Transferência #$TRANSFER]
+    PROMPT_FILE="$REPORT_DIR/prompt-$SESSION_ID-$TRANSFER.md"
+    cat > "$PROMPT_FILE" <<INNER_EOF
+[CONTEXT GUARDIAN — Transferência #$TRANSFER]
 
 $HANDOFF
 
-Continue exatamente de onde parou. Primeira ação: retomar o último ponto pendente."
+Continue exatamente de onde parou. Primeira ação: retomar o último ponto pendente.
+INNER_EOF
+    claude -p "$(cat "$PROMPT_FILE")"
   fi
 
   # Verificar se encerrou normalmente ou pediu transferência
