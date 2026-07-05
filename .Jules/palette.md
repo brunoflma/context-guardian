@@ -18,3 +18,7 @@
 ## 2026-07-04 - Semantic Keyboard Inputs and Redundant Aria Text
 **Learning:** When instructing LLMs to generate UI cards with progress bars and visual text, if the visual text duplicates the `aria-valuetext`, it will cause redundant screen reader announcements. Additionally, when instructing LLMs to display user commands in UI hints, failing to mandate the `<kbd>` tag results in plain text that lacks semantic meaning for keyboard inputs.
 **Action:** Always instruct the LLM to apply `<span aria-hidden="true">` to visual text that duplicates `aria-valuetext`, and mandate the use of the `<kbd>` semantic tag for any user commands or keyboard inputs displayed in UI hints.
+
+## 2026-07-04 - Enforcing aria-hidden and role="status" in Badge UI
+**Learning:** When instructing LLMs to generate generic HTML elements (like `<span>` pills or badges) with an `aria-label`, screen readers often ignore the label unless a valid semantic role (like `role="status"`) is explicitly provided. Furthermore, the visible text must be wrapped in `<span aria-hidden="true">` to prevent redundant screen reader announcements (e.g., reading both the `aria-label` and the visual text).
+**Action:** Always instruct the LLM to include `role="status"` when applying `aria-label` to non-semantic generic elements like `<span>` pills, and mandate the use of `<span aria-hidden="true">` for the visual text.

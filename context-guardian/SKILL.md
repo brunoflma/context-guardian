@@ -85,7 +85,7 @@ Ao ativar, Claude deve SEMPRE perguntar antes de confirmar:
 
 A cada quantos turnos você quer receber o lembrete de checkpoint?
 Recomendado: 10 turnos para conversas técnicas densas, 15 para conversas mais leves.
-(Responda com um número, ex: "10")
+(Responda com um número, ex: <kbd>"10"</kbd>)
 ```
 
 ### Resposta de confirmação — card visual (após o usuário definir o intervalo)
@@ -98,7 +98,7 @@ Emitir como **card HTML via ferramenta de visualização**, no mesmo estilo da s
 
 O card tem quatro zonas (lembre-se de aplicar as regras acima):
 
-**Zona 1 — Header:** estruturar com `<header>` e usar `<h2>` para o título "Context Guardian" à esquerda + pills à direita (OBRIGATÓRIO incluir `aria-label` descritivo em cada pill, ex: `aria-label="Turno atual: N"`):
+**Zona 1 — Header:** estruturar com `<header>` e usar `<h2>` para o título "Context Guardian" à esquerda + pills à direita (OBRIGATÓRIO incluir `role="status"` junto com um `aria-label` descritivo em cada pill, e usar `<span aria-hidden="true">` para o texto visual, ex: `role="status" aria-label="Turno atual: N"`):
 
 - `Turno N` — pill neutra com borda (`aria-label="Turno N"`)
 - badge de modo — verde (Sentinela) / cinza (Silencioso) (`aria-label="Modo: Sentinela"`)
@@ -156,7 +156,7 @@ Aguardar resposta do usuário:
 - Últimas decisões: [listar as 3 mais recentes]
 - Pendências: [o que está em aberto]
 
-Contexto íntegro? Se sim, diga "ok". Se algo estiver errado, descreva.
+Contexto íntegro? Se sim, diga <kbd>"ok"</kbd>. Se algo estiver errado, descreva.
 ```
 
 ### Detecção Automática de Fase (melhor esforço)
