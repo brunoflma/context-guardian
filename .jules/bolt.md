@@ -20,4 +20,4 @@
 
 ## 2024-06-19 - [Reverse String Search Optimization]
 **Learning:** When searching for a marker known to be at the end of a very large string (like a 200k+ token transfer report), scanning from the beginning (`.find()` / `.indexOf()`) forces the engine to traverse the entire massive string before finding the match.
-**Action:** Always use reverse string search methods (`.rfind()` in Python, `.lastIndexOf()` in JS/TS) when the target substring is structurally located near the end of the text. This changes a worst-case O(N) scan of a huge text block into a near O(1) operation.
+**Action:** Always use reverse string search methods (`.rfind()` in Python, `.lastIndexOf()` in JS/TS) when the target substring is structurally located near the end of the text. While still worst-case O(N), this is a best practice for structurally right-aligned markers as it typically avoids traversing the massive unused prefix string.
