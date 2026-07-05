@@ -98,7 +98,7 @@ Emitir como **card HTML via ferramenta de visualização**, no mesmo estilo da s
 
 O card tem quatro zonas (lembre-se de aplicar as regras acima):
 
-**Zona 1 — Header:** estruturar com `<header>` e usar `<h2>` para o título "Context Guardian" à esquerda + pills à direita (OBRIGATÓRIO incluir `role="status"` junto com um `aria-label` descritivo em cada pill, e usar `<span aria-hidden="true">` para o texto visual, ex: `role="status" aria-label="Turno atual: N"`):
+**Zona 1 — Header:** estruturar com `<header>` e usar `<h2>` para o título "Context Guardian" à esquerda + pills à direita (OBRIGATÓRIO usar semântica não-live com `aria-label` descritivo no contêiner da pill e `<span aria-hidden="true">` para o texto visual, ex: `<span aria-label="Turno atual: N"><span aria-hidden="true">Turno N</span></span>`):
 
 - `Turno N` — pill neutra com borda (`aria-label="Turno N"`)
 - badge de modo — verde (Sentinela) / cinza (Silencioso) (`aria-label="Modo: Sentinela"`)
